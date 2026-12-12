@@ -1,0 +1,1305 @@
+MT STUDIO — ULTIMATE ROBLOX GAME INTELLIGENCE & SCOUTING PLATFORM
+Master Product, UI/UX, Backend & Engineering Specification
+1. PRODUCT VISION
+
+Build MT Studio (Mappy Tappy Studio), an exceptionally powerful Roblox Game Discovery, Scouting, Research, and Analytics platform.
+
+The product should take inspiration from the discovery experience and analytics capabilities of AtlasDev.gg and Creator Exchange, while creating its own distinctive identity and substantially expanding its analytical capabilities.
+
+The objective is to build the ultimate internal tool for discovering Roblox games, analyzing their performance, identifying emerging trends, finding hidden gems, researching competitors, and understanding the Roblox gaming ecosystem.
+
+This should not be a basic Roblox game search website.
+
+It should be a comprehensive game intelligence platform capable of indexing thousands of Roblox experiences, collecting historical performance data, calculating meaningful metrics, and allowing users to build extremely specific custom searches.
+
+Core philosophy
+Discover any interesting Roblox game.
+Understand how well a game is performing.
+Identify games that are rapidly growing.
+Find hidden gems before they become popular.
+Analyze games using custom conditions.
+Compare games and their performance.
+Track games over time.
+Build a searchable historical Roblox game database.
+STRICTLY PROHIBITED FEATURES
+
+This is NOT a marketplace.
+
+Never implement:
+
+Auctions.
+Bidding.
+Buying.
+Purchasing.
+Checkout.
+Transactions.
+Game acquisition.
+Offers.
+Seller listings.
+Buyer listings.
+Payment systems.
+
+Every feature must focus on game discovery, game research, and game analytics.
+
+2. BRANDING AND DESIGN SYSTEM
+
+Brand: MT Studio
+Full name: Mappy Tappy Studio
+Product category: Roblox Game Intelligence Platform.
+
+Create a premium dark-themed interface.
+
+Design inspiration
+
+Take design inspiration from:
+
+AtlasDev.gg.
+Linear.
+Vercel.
+Modern financial analytics dashboards.
+Professional SaaS data platforms.
+
+Do not directly copy their branding or layouts.
+
+Visual identity
+
+Color palette:
+
+Main background: #090B10.
+Sidebar background: #0D1017.
+Card background: #121722.
+Elevated surfaces: #171E2A.
+Borders: #242D3B.
+Primary purple: #8B7CFF.
+Secondary cyan: #42D6C5.
+Positive green: #36D399.
+Negative red: #F87171.
+Main text: #F5F7FA.
+Muted text: #929BAC.
+UI requirements
+Premium typography.
+Consistent spacing.
+Subtle borders.
+Smooth transitions.
+Beautiful charts.
+Professional data tables.
+Carefully designed hover states.
+Consistent iconography.
+Responsive layouts.
+Collapsible sidebar.
+Dark theme by default.
+Light theme optional.
+
+The dashboard should look polished, sophisticated, and information-rich without feeling cluttered.
+
+Use shadcn/ui components where appropriate.
+
+3. APPLICATION NAVIGATION
+
+Build the following sidebar navigation:
+
+Overview
+Discover
+Analyze
+Hidden Gems
+Trending
+Game Database
+Compare
+Watchlist
+Collections
+Recently Viewed
+Settings
+
+Add a global search field in the top navigation.
+
+The global search should support:
+
+Game names.
+Roblox universe IDs.
+Creator names.
+Group names.
+Keywords.
+
+Include a notification area for tracking alerts.
+
+4. OVERVIEW — MAIN INTELLIGENCE DASHBOARD
+
+Create a sophisticated overview dashboard.
+
+This page should provide an instant understanding of the Roblox game landscape based on the games MT Studio has indexed.
+
+Main metric cards
+
+Display:
+
+Total indexed games.
+Total active players across indexed games.
+Games currently trending.
+Games gaining CCU.
+Games losing CCU.
+Games discovered today.
+Games with historical data.
+Games matching saved scouting criteria.
+
+Each metric should show:
+
+Current value.
+Previous period comparison where available.
+Percentage change where calculable.
+Tooltip explaining the metric.
+
+Do not imply the indexed database represents the entire Roblox platform unless it actually does.
+
+Dashboard sections
+
+Top Games by CCU
+
+Show the highest concurrent-player games.
+
+Fastest Growing Games
+
+Rank games by recent CCU growth.
+
+Newly Discovered Games
+
+Show games recently indexed by MT Studio.
+
+Hidden Gems
+
+Display promising games identified by the Hidden Gems engine.
+
+Trending Categories
+
+Show popular genres based on available indexed data.
+
+Recently Updated Games
+
+Show games with recent metadata updates.
+
+Charts
+
+Include:
+
+Indexed game growth.
+Total tracked CCU over time.
+Trending game distribution.
+CCU movement over time.
+Genre distribution.
+Recently discovered games.
+
+Every chart must use actual stored data.
+
+5. DISCOVER — ROBLOX GAME EXPLORER
+
+Build a comprehensive Roblox game discovery engine.
+
+This section should make finding games incredibly easy.
+
+Game cards
+
+Every game card should display:
+
+Game icon.
+Game thumbnail.
+Game title.
+Creator name.
+Creator group, if applicable.
+Current CCU.
+Total visits.
+Favorites.
+Likes.
+Like ratio, if calculable.
+Genre.
+Last updated date.
+Creation date.
+
+Provide a quick-action menu:
+
+View analytics.
+Add to watchlist.
+Add to collection.
+Compare.
+Open Roblox game page.
+Display modes
+
+Support:
+
+Grid view.
+Compact grid.
+Detailed table view.
+Sorting
+Highest CCU.
+Lowest CCU.
+Highest visits.
+Lowest visits.
+Highest favorites.
+Highest likes.
+Highest like ratio.
+Highest recent CCU growth.
+Lowest recent CCU growth.
+Recently created.
+Recently updated.
+Highest recorded CCU.
+Most consistent growth.
+Search and filtering
+
+Allow filtering by:
+
+Game name.
+Developer.
+Creator group.
+Genre.
+CCU range.
+Visits range.
+Favorites range.
+Like ratio.
+Creation date.
+Last updated date.
+
+Include pagination, server-side search, and responsive layouts.
+
+6. ANALYZE — THE MOST IMPORTANT FEATURE
+
+This must be the most powerful section of MT Studio.
+
+Build a professional custom game filtering and data analysis engine.
+
+The user must be able to construct complex searches without writing code.
+
+The interface should resemble an advanced database query builder combined with a professional analytics platform.
+
+6.1 Visual filter builder
+
+Create an interactive filter-building system.
+
+Users can add, remove, edit, and combine as many conditions as needed.
+
+Each condition should have:
+
+Metric selector.
+Operator selector.
+Value input.
+Optional second value for range conditions.
+AND/OR logical grouping.
+Exclude condition option.
+
+Supported operators:
+
+Equals.
+Does not equal.
+Greater than.
+Less than.
+Greater than or equal.
+Less than or equal.
+Between.
+Not between.
+Contains.
+Does not contain.
+Is available.
+Is unavailable.
+
+Allow nested filter groups.
+
+Example:
+
+( CCU greater than 2,000 AND Visits less than 50M )
+
+OR
+
+( CCU growth greater than 30% AND Like ratio greater than 85% )
+
+6.2 Complete filter categories
+A. Concurrent Players (CCU)
+Minimum CCU.
+Maximum CCU.
+Current CCU range.
+Peak recorded CCU.
+Average recorded CCU.
+Minimum recorded CCU.
+Maximum recorded CCU.
+24-hour CCU growth.
+7-day CCU growth.
+30-day CCU growth.
+Absolute CCU change.
+Percentage CCU change.
+B. Visits
+Minimum total visits.
+Maximum total visits.
+Visits range.
+Visit-to-CCU ratio.
+Estimated daily visit growth, only if supported by snapshots.
+Estimated weekly visit growth, only if supported by snapshots.
+C. Engagement
+Minimum favorites.
+Maximum favorites.
+Minimum likes.
+Maximum likes.
+Like ratio.
+Favorites-to-visits ratio.
+D. Growth
+Positive CCU growth.
+Negative CCU growth.
+Growth above a custom percentage.
+Growth below a custom percentage.
+Increasing player activity.
+Declining player activity.
+Consistent player growth.
+Sudden player spikes.
+E. Game metadata
+Genre.
+Creator name.
+Creator type.
+Group-owned games.
+User-owned games.
+Creation date.
+Last update date.
+Game name keywords.
+Description keywords.
+Maximum players per server.
+F. Historical performance
+Highest recorded CCU.
+Average CCU.
+Lowest recorded CCU.
+CCU volatility.
+Number of days tracked.
+Number of positive growth periods.
+Number of negative growth periods.
+
+Only enable filters for metrics supported by actual data. Show unavailable metrics as unavailable rather than treating missing values as zero.
+
+6.3 Advanced sorting
+
+Allow multiple simultaneous sorting rules.
+
+Example:
+
+CCU growth descending.
+Current CCU descending.
+Like ratio descending.
+Visits ascending.
+
+Provide sorting options for every supported numeric metric.
+
+6.4 Live results table
+
+Display matching games immediately after filters are applied.
+
+Columns:
+
+Game.
+Creator.
+CCU.
+CCU change.
+Visits.
+Favorites.
+Likes.
+Like ratio.
+Genre.
+Last updated.
+Peak CCU.
+Tracking duration.
+
+Allow users to:
+
+Resize columns.
+Reorder columns.
+Hide columns.
+Pin columns.
+Change density.
+Select multiple games.
+Export results to CSV.
+
+Display:
+
+Total matching games.
+Number of games currently loaded.
+Active filter count.
+Data freshness.
+
+Use server-side filtering for large datasets.
+
+6.5 Save custom analyses
+
+Users can save custom filters.
+
+Examples:
+
+High CCU, Low Visits.
+Low CCU, High Engagement.
+Games with 5K–20K CCU.
+Fast Growing Simulators.
+Recently Trending Games.
+Games With 85%+ Like Ratio.
+New Games With High Engagement.
+High Peak CCU, Low Current CCU.
+Games With Consistent Growth.
+
+Each saved analysis should preserve:
+
+Filter conditions.
+Logical groups.
+Sorting.
+Visible columns.
+Selected time period.
+
+Allow users to rename, duplicate, edit, and delete saved analyses.
+
+7. HIDDEN GEMS — DISCOVER PROMISING ROBLOX GAMES
+
+This should be one of MT Studio's signature features.
+
+Build an intelligent Hidden Gems discovery engine.
+
+The purpose is to identify games that may be performing unusually well relative to their current size.
+
+Do not simply rank games by CCU.
+
+Identify interesting combinations of:
+
+Current CCU.
+Historical CCU growth.
+Total visits.
+Engagement.
+Favorites.
+Player growth consistency.
+Historical peak performance.
+7.1 Hidden Gems categories
+
+Create separate discovery categories:
+
+Underrated Games
+
+Games with relatively low visits but strong CCU or engagement.
+
+Rising Stars
+
+Games experiencing substantial positive CCU growth.
+
+Small but Strong
+
+Games with relatively low CCU but high engagement and consistent growth.
+
+Breakout Potential
+
+Games showing unusual growth acceleration across recorded snapshots.
+
+High CCU, Low Visits
+
+Games whose current player count is unusually high relative to their lifetime visit count.
+
+Recently Discovered
+
+Interesting games that have only recently entered the MT Studio database.
+
+Returning Hits
+
+Games whose CCU is recovering after a decline.
+
+Sleeping Giants
+
+Games with strong historical peak CCU but significantly lower current CCU.
+
+7.2 Hidden Gems scoring system
+
+Create a transparent, configurable scoring model.
+
+Example scoring:
+
+30% recent CCU growth.
+20% engagement.
+20% player growth consistency.
+15% CCU-to-visits relationship.
+10% recent activity.
+5% historical performance.
+
+These are initial configurable weights, not universal indicators of success.
+
+Normalize individual metrics before combining them.
+
+Do not let a game receive an artificially high score simply because it has missing information.
+
+Display:
+
+Overall opportunity score.
+Growth score.
+Engagement score.
+Consistency score.
+Data confidence.
+Explanation of why the game was identified.
+
+For every game, provide a breakdown:
+
+"Why MT Studio identified this game"
+
+Example:
+
+CCU increased 42% over seven days.
+Favorites increased 18%.
+Player activity remained positive across six consecutive snapshots.
+Current CCU is relatively high compared with lifetime visits.
+
+Only show explanations backed by recorded evidence.
+
+7.3 Hidden Gems filters
+
+Allow users to customize the discovery algorithm:
+
+Minimum CCU.
+Maximum CCU.
+Maximum visits.
+Minimum growth.
+Minimum like ratio.
+Genre.
+Minimum tracking duration.
+Minimum number of historical snapshots.
+Minimum data confidence.
+
+Allow users to save their own Hidden Gems discovery presets.
+
+7.4 Avoid misleading predictions
+
+Do not claim that a game will go viral or succeed.
+
+Use labels such as:
+
+Rising.
+Strong recent growth.
+Unusual engagement.
+Emerging interest.
+Potential opportunity.
+
+Clearly distinguish measured performance from algorithmic interpretation.
+
+8. HISTORICAL CCU TRACKER — MT STUDIO'S DATA ADVANTAGE
+
+This is another core feature.
+
+Roblox public APIs may expose current player counts but do not guarantee access to complete historical CCU records.
+
+Build MT Studio's own historical statistics system.
+
+8.1 Automatic snapshots
+
+Periodically collect and save:
+
+Current CCU.
+Total visits.
+Favorites.
+Likes.
+Game metadata.
+Timestamp.
+Data collection status.
+
+Suggested refresh intervals:
+
+CCU: Every 5–15 minutes where API capacity permits.
+Visits: Every 1–6 hours.
+Favorites: Every 1–6 hours.
+Likes: Every 1–6 hours.
+Metadata: Every 12–24 hours.
+
+Make intervals configurable.
+
+Respect Roblox API limits and prioritize games appropriately.
+
+8.2 Historical analytics
+
+Every tracked game should have its own historical dashboard.
+
+Create graphs for:
+
+CCU over time.
+Visit accumulation over time.
+Favorites over time.
+Like changes over time.
+Historical peak CCU.
+Average CCU.
+CCU volatility.
+
+Time range selectors:
+
+Last 24 hours.
+Last 48 hours.
+Last 7 days.
+Last 14 days.
+Last 30 days.
+Last 90 days.
+All recorded history.
+
+Charts should support:
+
+Hover tooltips.
+Zooming.
+Time selection.
+Comparison periods.
+Data point inspection.
+
+Clearly mark gaps in historical collection rather than connecting missing periods as if data were continuous.
+
+8.3 CCU change calculations
+
+Calculate:
+
+24-hour CCU change.
+
+7-day CCU change.
+
+30-day CCU change.
+
+Absolute player increase.
+
+Percentage player increase.
+
+Highest recorded CCU.
+
+Average recorded CCU.
+
+Lowest recorded CCU.
+
+Growth consistency.
+
+Use timestamp-aligned snapshots when comparing periods.
+
+Do not treat a missing snapshot as zero.
+
+8.4 Historical database
+
+Use an efficient time-series-friendly database structure.
+
+Suggested table:
+
+game_snapshots:
+
+id.
+universe_id.
+ccu.
+visits.
+favorites.
+likes.
+collected_at.
+collection_status.
+
+Add indexes on universe_id and collected_at.
+
+Implement retention and aggregation strategies so historical storage remains manageable.
+
+Store raw snapshots at appropriate intervals and generate hourly or daily aggregates when needed.
+
+9. TRENDING ENGINE
+
+Build a separate trending discovery page.
+
+The objective is to find games gaining attention.
+
+Categories
+Trending Now.
+Fastest Growing.
+Biggest CCU Increase.
+Highest CCU.
+New Trending Games.
+Rising Small Games.
+Returning Popular Games.
+Most Consistent Growth.
+Ranking system
+
+Rank using configurable combinations of:
+
+Absolute CCU increase.
+Percentage CCU growth.
+Growth acceleration.
+Engagement changes.
+Favorites growth.
+Consistency.
+
+Show the ranking methodology.
+
+Provide time ranges:
+
+1 hour.
+6 hours.
+24 hours.
+7 days.
+30 days.
+
+Only provide a ranking for a time range when sufficient historical observations exist.
+
+10. INDIVIDUAL GAME RESEARCH PAGE
+
+Every Roblox game must have a dedicated research page.
+
+Header
+Game thumbnail.
+Game icon.
+Game title.
+Developer.
+Creator group.
+Roblox game URL.
+Universe ID.
+Creation date.
+Last update date.
+Genre.
+Description.
+Main statistics
+Current CCU.
+Total visits.
+Favorites.
+Likes.
+Like ratio.
+Peak recorded CCU.
+Average recorded CCU.
+Recent growth.
+Analytics tabs
+Overview.
+Player History.
+Visits.
+Engagement.
+Performance.
+Research Notes.
+Research notes
+
+Allow internal users to record observations.
+
+Examples:
+
+Interesting game loop.
+Strong player retention signals, if measured.
+Unusual growth.
+Interesting genre.
+Competitor research.
+Gameplay inspiration.
+
+Do not automatically claim retention or monetization metrics without reliable data.
+
+11. COMPARE — MULTI-GAME ANALYSIS
+
+Allow users to compare 2–5 games.
+
+Display:
+
+Current CCU.
+Total visits.
+Favorites.
+Likes.
+Like ratio.
+Historical peak CCU.
+Average CCU.
+24-hour growth.
+7-day growth.
+30-day growth.
+Creation date.
+Genre.
+Last updated date.
+
+Create synchronized historical charts.
+
+Allow users to compare:
+
+CCU history.
+Growth percentage.
+Absolute CCU.
+Engagement.
+Favorites growth.
+
+Highlight meaningful differences without misleading visual scales.
+
+Allow saving comparisons and exporting comparison data.
+
+12. WATCHLIST AND COLLECTIONS
+
+Allow users to create personal research workspaces.
+
+Watchlist
+
+Add games to a watchlist.
+
+Display:
+
+Current CCU.
+Previous CCU.
+CCU change.
+Visits.
+Favorites.
+Latest snapshot.
+Time added.
+Collections
+
+Create custom collections.
+
+Examples:
+
+Simulator Research.
+Tycoon Research.
+Obby Inspiration.
+Rising Games.
+Hidden Gems.
+Competitor Tracking.
+Games Worth Studying.
+
+Allow:
+
+Custom collection names.
+Descriptions.
+Tags.
+Private notes.
+Game organization.
+Collection search.
+Collection sorting.
+Alerts
+
+Allow alerts for:
+
+CCU exceeding a threshold.
+CCU falling below a threshold.
+CCU growth exceeding a percentage.
+New peak CCU.
+Significant player spikes.
+Significant player declines.
+Favorites milestones.
+
+Alerts should be generated from actual snapshots and have configurable evaluation intervals.
+
+13. ROBLOX API INTEGRATION
+
+Use official publicly accessible Roblox APIs as the primary source.
+
+Investigate and integrate:
+
+Games API
+
+https://games.roblox.com/
+
+Use supported public endpoints for:
+
+Game discovery.
+Game search.
+Universe details.
+Current playing count.
+Total visits.
+Favorites.
+Likes.
+Game metadata.
+Thumbnails API
+
+https://thumbnails.roblox.com/
+
+Use for:
+
+Game icons.
+Game thumbnails.
+Users API
+
+https://users.roblox.com/
+
+Use for:
+
+Usernames.
+Creator information.
+Public profile details.
+Groups API
+
+https://groups.roblox.com/
+
+Use for:
+
+Group information.
+Group names.
+Group owners.
+Public group metadata.
+Badges API
+
+https://badges.roblox.com/
+
+Use for:
+
+Public badge information.
+Badge metadata.
+
+Investigate other official public endpoints when useful.
+
+API implementation rules
+Verify endpoint documentation and response schemas.
+Use a backend integration layer.
+Cache responses.
+Respect rate limits.
+Implement retries with exponential backoff.
+Handle pagination.
+Handle missing metrics.
+Handle failed requests.
+Record collection timestamps.
+Do not bypass access controls.
+Do not scrape private data.
+Do not fabricate metrics.
+Never represent an estimated metric as an official Roblox statistic.
+
+The application must remain useful when some endpoints are unavailable.
+
+14. GAME DISCOVERY AND DATABASE INDEXING
+
+Create an indexing system to build the MT Studio game database.
+
+The database should support:
+
+Thousands of games.
+Search by name.
+Search by creator.
+Search by universe ID.
+Genre filtering.
+Game discovery.
+Historical tracking.
+Background metadata refresh.
+
+Use supported public Roblox discovery and search methods.
+
+Do not assume that one Roblox API endpoint provides a complete list of every game on Roblox.
+
+Maintain clear indexing coverage statistics.
+
+Store:
+
+First discovered date.
+Last metadata refresh.
+Last statistics refresh.
+Tracking status.
+Historical snapshot count.
+
+Prioritize games for historical tracking based on:
+
+Watchlist status.
+CCU.
+Recent growth.
+Discovery activity.
+Saved analysis criteria.
+15. DATABASE ARCHITECTURE
+
+Use PostgreSQL with Prisma ORM.
+
+Create the following tables:
+
+games
+id.
+universe_id.
+root_place_id.
+name.
+description.
+creator_id.
+creator_name.
+creator_type.
+genre.
+playing.
+visits.
+favorites.
+likes.
+created_at.
+updated_at.
+max_players.
+icon_url.
+thumbnail_url.
+roblox_url.
+first_discovered_at.
+last_synced_at.
+game_snapshots
+id.
+game_id.
+ccu.
+visits.
+favorites.
+likes.
+collected_at.
+collection_status.
+creators
+id.
+creator_id.
+creator_name.
+creator_type.
+profile_url.
+last_synced_at.
+saved_filters
+id.
+name.
+description.
+filter_configuration.
+sort_configuration.
+created_at.
+updated_at.
+watchlists
+id.
+user_id.
+game_id.
+added_at.
+collections
+id.
+name.
+description.
+created_at.
+collection_games
+id.
+collection_id.
+game_id.
+added_at.
+research_notes
+id.
+game_id.
+content.
+created_at.
+updated_at.
+alerts
+id.
+game_id.
+alert_type.
+threshold.
+enabled.
+created_at.
+user_settings
+id.
+user_id.
+theme.
+preferences.
+
+Add the necessary foreign keys, unique constraints, and indexes.
+
+Use proper data migrations.
+
+16. TECHNICAL STACK
+
+Frontend:
+
+Next.js.
+React.
+TypeScript.
+Tailwind CSS.
+shadcn/ui.
+Recharts or equivalent.
+
+Backend:
+
+Node.js.
+TypeScript.
+Next.js API routes or dedicated backend.
+PostgreSQL.
+Prisma.
+Redis where necessary.
+Background workers.
+
+Authentication:
+
+Secure login.
+Private MT Studio workspace.
+User permissions.
+Role-based access if required.
+
+Deployment:
+
+Vercel or equivalent frontend hosting.
+Managed PostgreSQL.
+Separate worker process for scheduled data collection.
+
+Use environment variables for secrets and configuration.
+
+17. PERFORMANCE AND DATA QUALITY
+
+This is a data-heavy application.
+
+Optimize for:
+
+Large datasets.
+Fast database queries.
+Server-side filtering.
+Server-side pagination.
+Efficient indexing.
+API caching.
+Background processing.
+Responsive charts.
+Fast initial page loads.
+Data quality rules
+
+Every statistic should have:
+
+Source.
+Last collected timestamp.
+Availability status.
+Historical coverage.
+
+Differentiate:
+
+Official Roblox data.
+MT Studio calculated metrics.
+MT Studio algorithmic scores.
+Unavailable data.
+
+Never mix these categories without clear labeling.
+
+18. ADDITIONAL PREMIUM FEATURES
+
+Include these features where practical:
+
+Global command search
+
+Quickly navigate to:
+
+A game.
+A creator.
+A saved analysis.
+A collection.
+A dashboard section.
+Recently viewed games
+
+Automatically record viewed games.
+
+Custom dashboard widgets
+
+Allow users to personalize the overview dashboard.
+
+CSV exports
+
+Export:
+
+Discover results.
+Analyze results.
+Hidden Gems results.
+Comparison data.
+Historical snapshots.
+Data freshness indicators
+
+Show:
+
+Live/currently fetched.
+Updated recently.
+Historical.
+Stale.
+Unavailable.
+
+Use precise timestamps instead of implying a metric is live when it is cached.
+
+Keyboard shortcuts
+
+Support common navigation and search shortcuts.
+
+19. DEVELOPMENT AND IMPLEMENTATION REQUIREMENTS
+
+Do not build a static prototype with fake statistics.
+
+Build a functional full-stack application.
+
+Development order
+
+Phase 1 — Foundation:
+
+Design system.
+Sidebar.
+Authentication.
+Database.
+Roblox API integration.
+Initial game discovery.
+
+Phase 2 — Game database:
+
+Game cards.
+Game table.
+Search.
+Sorting.
+Pagination.
+Individual game pages.
+
+Phase 3 — Analyze:
+
+Visual filter builder.
+AND/OR groups.
+Advanced conditions.
+Multiple sorting rules.
+Saved filters.
+CSV exports.
+
+Phase 4 — Historical tracking:
+
+Background workers.
+Snapshot collection.
+Historical database.
+CCU charts.
+Growth calculations.
+
+Phase 5 — Intelligence:
+
+Hidden Gems.
+Trending engine.
+Growth scoring.
+Data confidence.
+Explanations.
+
+Phase 6 — Research tools:
+
+Game comparisons.
+Watchlists.
+Collections.
+Notes.
+Alerts.
+
+Phase 7 — Polish:
+
+Responsive UI.
+Performance.
+Error handling.
+Loading states.
+Empty states.
+Testing.
+Deployment.
+Important implementation instructions
+Build real functionality, not decorative UI.
+Connect every control to working logic.
+Do not use placeholder buttons.
+Do not hardcode sample game statistics as actual results.
+Do not fake historical charts.
+Do not silently substitute missing values with zero.
+Add proper loading and error states.
+Test API integration.
+Test filter combinations.
+Test pagination.
+Test historical calculations.
+Document all data sources.
+
+If an API or metric is unavailable, implement the rest of the platform and display the unavailable field honestly.
+
+20. FINAL PRODUCT STANDARD
+
+The finished platform should feel like a professional Roblox market intelligence product.
+
+A user should be able to:
+
+Discover Roblox games.
+Search thousands of indexed games.
+Sort games using any supported metric.
+Build extremely detailed custom analyses.
+Discover hidden gems.
+Track CCU historically.
+Understand which games are growing.
+Research individual games.
+Compare games.
+Save games into collections.
+Monitor interesting games.
+Export research data.
+THE THREE MOST IMPORTANT DIFFERENTIATORS
+
+1. THE ADVANCED ANALYZE ENGINE
+
+An extremely powerful custom query builder that lets MT Studio find games using any combination of CCU, visits, favorites, engagement, growth, genre, and historical performance.
+
+2. THE HISTORICAL CCU TRACKER
+
+A proprietary historical database built from automatic Roblox public API snapshots. This creates long-term intelligence that cannot be obtained from a current-player-count endpoint alone.
+
+3. THE HIDDEN GEMS ENGINE
+
+An intelligent discovery system that identifies unusual growth, high engagement, low-visit/high-CCU combinations, and emerging games before they become widely popular.
+
+These three systems must receive the highest development priority.
+
+FINAL INSTRUCTION:
+
+Build MT Studio as a complete, polished, production-ready Roblox Game Intelligence and Scouting Platform.
+
+Prioritize accuracy, data quality, usability, analytical depth, and performance.
+
+Do not build a marketplace.
+
+Do not implement auctions, buying, bidding, or transactions.
+
+The entire platform must be dedicated to discovering, analyzing, researching, and tracking Roblox games.

@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode (Default): Yuzu Studio Soft Cream & Warm White palette */
+:root {
+  color-scheme: light;
+  --mt-bg: #F7F5E9;            /* Soft Cream — Main backgrounds */
+  --mt-sidebar: #EFECE0;       /* Warm Cream — Sidebar & top bar framing */
+  --mt-card: #FFFDF5;          /* Warm White — Cards and surfaces */
+  --mt-elevated: #EAE6D6;      /* Warm Cream hover/elevated surface */
+  --mt-border: #DAD6C4;        /* Soft warm hairline border */
+  --mt-border-subtle: #E8E4D3; /* Subtle table row divider */
+  --mt-text: #171915;          /* Charcoal Black — Typography */
+  --mt-muted: #66685E;         /* Accessible secondary text matching #85877D tone */
+  --mt-muted-raw: #85877D;     /* Muted Grey — Subtle graphics & secondary tokens */
+  --mt-highlight: #F4E85A;     /* Citrus Yellow — Primary highlights */
+  --mt-accent: #E8EF48;        /* Bright Yuzu — Buttons and accents */
+  --mt-accent-secondary: #B7D83D; /* Lime Green — Secondary accents */
+  --mt-graphic: #83A94A;       /* Fresh Green — Supporting graphics */
+  --mt-accent-ink: #263D2B;    /* Deep Forest Green — Accessible ink for links/icons/strokes on Warm White */
+  --mt-accent-soft: rgba(244, 232, 90, 0.30);
+  --mt-selected-row: #F5F1C2;
+  --mt-accent-fg: #171915;     /* Charcoal Black text on Bright Yuzu buttons */
+  --mt-secondary: #83A94A;     /* Fresh Green supporting graphics */
+  --mt-green: #3F6E24;         /* Botanical green for readable positive metrics */
+  --mt-red: #C8372D;
+  --mt-purple: var(--mt-accent-ink);
+  --mt-cyan: var(--mt-accent-ink);
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Dark mode: Yuzu Studio Deep Forest Green palette */
+.dark {
+  color-scheme: dark;
+  --mt-bg: #263D2B;            /* Deep Forest Green — Dark backgrounds */
+  --mt-sidebar: #1D3021;       /* Deeper forest frame for sidebar/topbar */
+  --mt-card: #2D4733;          /* Lifted forest cards and surfaces */
+  --mt-elevated: #36553D;      /* Hover / elevated forest surface */
+  --mt-border: #416549;        /* Hairline botanical border */
+  --mt-border-subtle: #335039; /* Subtle table row divider */
+  --mt-text: #FFFDF5;          /* Warm White — Typography */
+  --mt-muted: #B9BFB3;         /* Accessible warm grey secondary text on dark */
+  --mt-muted-raw: #85877D;     /* Muted Grey */
+  --mt-highlight: #F4E85A;     /* Citrus Yellow — Primary highlights */
+  --mt-accent: #E8EF48;        /* Bright Yuzu — Buttons and accents */
+  --mt-accent-secondary: #B7D83D; /* Lime Green — Secondary accents */
+  --mt-graphic: #83A94A;       /* Fresh Green — Supporting graphics */
+  --mt-accent-ink: #E8EF48;    /* Bright Yuzu — Accessible ink for links/icons/strokes on Deep Forest */
+  --mt-accent-soft: rgba(232, 239, 72, 0.16);
+  --mt-selected-row: #35543C;
+  --mt-accent-fg: #171915;     /* Charcoal Black text on Bright Yuzu buttons */
+  --mt-secondary: #83A94A;     /* Fresh Green supporting graphics */
+  --mt-green: #B7D83D;         /* Lime Green positive metrics */
+  --mt-red: #F87171;
+  --mt-purple: var(--mt-accent-ink);
+  --mt-cyan: var(--mt-accent-ink);
+}
+
+html,
+body {
+  background-color: var(--mt-bg);
+  color: var(--mt-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-body);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Characterful heading face scoped strictly to page titles and hero number */
+h1,
+h1.font-display,
+.font-page-title {
+  font-family: var(--font-title);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-hero-number,
+.font-hero-number .font-mono-tabular {
+  font-family: var(--font-title);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.025em;
+}
+
+/* Consistent focus rings strictly for keyboard navigation (:focus-visible only) */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mt-accent-ink);
+  outline-offset: 1px;
+}
+
+/* Full-row hover highlight for dense scouting tables (including sticky pinned cells) */
+.mt-table-row,
+.mt-table-row > td {
+  transition: background-color 120ms ease;
+}
+
+.mt-table-row:hover,
+.mt-table-row:hover > td {
+  background-color: var(--mt-elevated);
+}
+
+/* Custom restrained scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mt-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mt-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

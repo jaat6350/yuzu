@@ -1,0 +1,2119 @@
+Complete Roblox API reference
+This covers the full Roblox development ecosystem, not just the functions available in Roblox Studio.
+
+The collection has four major sections:
+
+Roblox Engine API — Luau classes, methods, properties, events, callbacks, data types, enums and services.
+
+Roblox Open Cloud API — HTTP endpoints for managing users, experiences, assets, data stores and other resources.
+
+Roblox Website API — HTTP services for avatars, games, groups, friends, catalogues, inventory and more.
+
+Luau standard libraries — built-in functions, operators, types and libraries.
+
+A genuinely exhaustive reference needs to be split into multiple parts. Each entry should include its name, description, parameters, return type and relevant security or availability restrictions.
+
+Part 1 — Roblox Engine API
+Official Creator Hub reference · Checked December 1, 2026
+
+The official reference separates the Engine API into these sections:
+
+Section
+
+Documented entries
+
+Classes
+
+646
+
+Data types
+
+49
+
+Enumerations
+
+518
+
+Globals
+
+50
+
+Libraries
+
+11
+
+These are the counts displayed by the reference when retrieved; Roblox can change them as the engine updates. 
+
+Documentation - Roblox Creator Hub
++2
+
+1. Global functions
+These are globally available Luau/Roblox functions, rather than methods belonging to a particular object.
+
+Name
+
+Description
+
+Parameters
+
+Return type
+
+assert
+
+Throws an error if a condition is false or nil
+
+value, message?
+
+value or error
+
+collectgarbage
+
+Controls or queries garbage collection where supported
+
+opt?, arg?
+
+Depends on option
+
+error
+
+Throws an error
+
+message, level?
+
+Never returns normally
+
+gcinfo
+
+Reports garbage collector memory usage
+
+None
+
+number
+
+getfenv
+
+Gets a function's environment
+
+function? or level?
+
+table
+
+getmetatable
+
+Gets an object's metatable
+
+object
+
+table?
+
+ipairs
+
+Iterates sequential integer-indexed entries
+
+table
+
+Iterator, table, index
+
+loadstring
+
+Compiles a string into a function, where enabled
+
+source, chunkName?
+
+function?, string?
+
+newproxy
+
+Creates a userdata proxy in supported environments
+
+addMetatable?
+
+userdata
+
+next
+
+Gets the next key-value pair
+
+table, index?
+
+key?, value?
+
+pairs
+
+Iterates over table entries
+
+table
+
+Iterator, table, nil
+
+pcall
+
+Executes a function without propagating its error
+
+function, ...
+
+boolean, ...
+
+print
+
+Outputs values to the console
+
+...
+
+()
+
+rawequal
+
+Compares two values without metamethods
+
+value1, value2
+
+boolean
+
+rawget
+
+Reads a table entry without metamethods
+
+table, key
+
+any
+
+rawset
+
+Writes a table entry without metamethods
+
+table, key, value
+
+table
+
+require
+
+Loads a ModuleScript or supported module
+
+module
+
+any
+
+select
+
+Selects arguments from a variadic argument list
+
+index, ...
+
+any
+
+setfenv
+
+Changes a function's environment where supported
+
+function, environment
+
+function
+
+setmetatable
+
+Sets an object's metatable
+
+table, metatable?
+
+table
+
+tonumber
+
+Converts a value to a number
+
+value, base?
+
+number?
+
+tostring
+
+Converts a value to a string
+
+value
+
+string
+
+type
+
+Gets the basic type of a value
+
+value
+
+string
+
+typeof
+
+Gets the Roblox-aware type of a value
+
+value
+
+string
+
+unpack
+
+Unpacks an array into return values
+
+table, first?, last?
+
+Multiple values
+
+xpcall
+
+Protected function execution with an error handler
+
+function, handler, ...
+
+boolean, ...
+
+warn
+
+Outputs a warning
+
+...
+
+()
+
+wait
+
+Yields for a duration; legacy API
+
+seconds?
+
+elapsed: number
+
+spawn
+
+Schedules a function; legacy API
+
+function, ...
+
+thread
+
+delay
+
+Schedules a function after a delay; legacy API
+
+seconds, function, ...
+
+thread
+
+tick
+
+Returns Unix-like timestamp; legacy API
+
+None
+
+number
+
+time
+
+Returns elapsed game-session time
+
+None
+
+number
+
+elapsedTime
+
+Returns elapsed process time
+
+None
+
+number
+
+version
+
+Returns the engine version
+
+None
+
+string
+
+settings
+
+Accesses engine settings
+
+None
+
+GlobalSettings
+
+UserSettings
+
+Accesses user settings
+
+None
+
+UserSettings
+
+Important: This is a working reference subset, not a claim that these are all 50 current global entries. Some functions are deprecated, restricted, or environment-dependent. For example, task.wait, task.spawn, and task.delay are generally preferred over the legacy scheduling functions.
+
+2. Luau and Roblox libraries
+Library
+
+Important members
+
+Description
+
+string
+
+byte, char, find, format, gmatch, gsub, len, lower, match, rep, reverse, split, sub, upper
+
+String manipulation
+
+table
+
+clear, clone, concat, create, find, freeze, insert, isfrozen, maxn, move, pack, remove, sort, unpack
+
+Table manipulation
+
+math
+
+abs, acos, asin, atan2, ceil, clamp, cos, exp, floor, fmod, huge, log, max, min, noise, pi, pow, random, round, sign, sin, sqrt, tan
+
+Mathematical operations
+
+coroutine
+
+create, isyieldable, resume, running, status, wrap, yield
+
+Coroutine management
+
+debug
+
+info, traceback, profilebegin, profileend
+
+Debugging and profiling
+
+os
+
+clock, date, difftime, time
+
+Time-related operations
+
+utf8
+
+char, codes, codepoint, graphemes, len, offset
+
+Unicode handling
+
+bit32
+
+arshift, band, bnot, bor, btest, bxor, extract, lrotate, lshift, replace, rrotate, rshift
+
+Bitwise operations
+
+task
+
+cancel, defer, delay, desynchronize, spawn, synchronize, wait
+
+Scheduling and parallel execution
+
+buffer
+
+create, copy, fill, fromstring, readi8, readi16, readi32, readf32, readf64, readstring, writei8, writei16, writei32, writef32, writef64, writestring, tostring
+
+Binary data handling
+
+vector
+
+create, magnitude, normalize, cross, dot
+
+Vector operations
+
+Signatures and availability vary between standard Luau and Roblox-specific extensions. Consult the individual library references before relying on an entry. 
+
+Documentation - Roblox Creator Hub
++1
+
+3. Important Engine services
+A service is a Roblox class generally obtained through game:GetService().
+
+Service
+
+Description
+
+Common access
+
+Workspace
+
+World objects and physics
+
+game:GetService("Workspace")
+
+Players
+
+Player management
+
+game:GetService("Players")
+
+RunService
+
+Frame and simulation events
+
+game:GetService("RunService")
+
+ReplicatedStorage
+
+Shared replicated objects
+
+game:GetService("ReplicatedStorage")
+
+ServerStorage
+
+Server-only storage
+
+game:GetService("ServerStorage")
+
+ServerScriptService
+
+Server-side scripts
+
+game:GetService("ServerScriptService")
+
+Lighting
+
+Lighting and atmosphere
+
+game:GetService("Lighting")
+
+TweenService
+
+Tween animations
+
+game:GetService("TweenService")
+
+UserInputService
+
+Keyboard, mouse and touch input
+
+game:GetService("UserInputService")
+
+ContextActionService
+
+Context-sensitive input bindings
+
+game:GetService("ContextActionService")
+
+CollectionService
+
+Tags on instances
+
+game:GetService("CollectionService")
+
+HttpService
+
+HTTP and JSON operations
+
+game:GetService("HttpService")
+
+DataStoreService
+
+Persistent data storage
+
+game:GetService("DataStoreService")
+
+MarketplaceService
+
+Purchases and marketplace operations
+
+game:GetService("MarketplaceService")
+
+BadgeService
+
+Badge operations
+
+game:GetService("BadgeService")
+
+TeleportService
+
+Teleportation
+
+game:GetService("TeleportService")
+
+PathfindingService
+
+Navigation paths
+
+game:GetService("PathfindingService")
+
+PhysicsService
+
+Collision groups
+
+game:GetService("PhysicsService")
+
+SoundService
+
+Audio management
+
+game:GetService("SoundService")
+
+TextService
+
+Text measurement and filtering-related operations
+
+game:GetService("TextService")
+
+TextChatService
+
+Modern chat system
+
+game:GetService("TextChatService")
+
+GuiService
+
+GUI-related engine operations
+
+game:GetService("GuiService")
+
+StarterGui
+
+Starter GUI configuration
+
+game:GetService("StarterGui")
+
+StarterPlayer
+
+Starter character and player configuration
+
+game:GetService("StarterPlayer")
+
+Teams
+
+Team management
+
+game:GetService("Teams")
+
+InsertService
+
+Asset insertion
+
+game:GetService("InsertService")
+
+Debris
+
+Scheduled instance cleanup
+
+game:GetService("Debris")
+
+AnimationClipProvider
+
+Animation clip retrieval
+
+game:GetService("AnimationClipProvider")
+
+This is a starter service index, not the entire class catalogue.
+
+4. Core Instance API
+Instance is the base class for nearly all Roblox objects. Its members are inherited by subclasses.
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+Instance.new
+
+Creates an instance
+
+className: string, parent?: Instance
+
+Instance
+
+Instance:Clone
+
+Copies an instance and its descendants
+
+None
+
+Instance?
+
+Instance:Destroy
+
+Destroys an instance
+
+None
+
+()
+
+Instance:ClearAllChildren
+
+Removes all children
+
+None
+
+()
+
+Instance:FindFirstChild
+
+Finds a direct child by name
+
+name: string, recursive?: boolean
+
+Instance?
+
+Instance:FindFirstChildOfClass
+
+Finds a direct child of a class
+
+className: string
+
+Instance?
+
+Instance:FindFirstChildWhichIsA
+
+Finds a child matching a class or subclass
+
+className: string, recursive?: boolean
+
+Instance?
+
+Instance:FindFirstAncestor
+
+Finds an ancestor by name
+
+name: string
+
+Instance?
+
+Instance:FindFirstAncestorOfClass
+
+Finds an ancestor by class
+
+className: string
+
+Instance?
+
+Instance:FindFirstAncestorWhichIsA
+
+Finds an ancestor matching a class
+
+className: string
+
+Instance?
+
+Instance:GetChildren
+
+Gets direct children
+
+None
+
+{Instance}
+
+Instance:GetDescendants
+
+Gets all descendants
+
+None
+
+{Instance}
+
+Instance:GetFullName
+
+Gets the object's hierarchy path
+
+None
+
+string
+
+Instance:IsA
+
+Checks whether an object belongs to a class
+
+className: string
+
+boolean
+
+Instance:IsDescendantOf
+
+Checks descendant relationship
+
+ancestor: Instance
+
+boolean
+
+Instance:IsAncestorOf
+
+Checks ancestor relationship
+
+descendant: Instance
+
+boolean
+
+Instance:GetAttribute
+
+Gets an attribute
+
+attributeName: string
+
+any
+
+Instance:SetAttribute
+
+Sets an attribute
+
+attributeName: string, value: any
+
+()
+
+Instance:GetAttributes
+
+Gets all attributes
+
+None
+
+{[string]: any}
+
+Instance:GetAttributeChangedSignal
+
+Gets an attribute change signal
+
+attributeName: string
+
+RBXScriptSignal
+
+Instance:GetPropertyChangedSignal
+
+Gets a property change signal
+
+property: string
+
+RBXScriptSignal
+
+Instance:GetDebugId
+
+Gets a debugging identifier
+
+scopeLength?: number
+
+string
+
+Instance:WaitForChild
+
+Waits for a child to exist
+
+name: string, timeout?: number
+
+Instance?
+
+Instance:SetParent
+
+Sets the parent where supported
+
+parent: Instance?
+
+()
+
+Instance:GetActor
+
+Gets the associated Actor
+
+None
+
+Actor?
+
+Important inherited properties:
+
+Name: string
+
+Parent: Instance?
+
+ClassName: string
+
+Archivable: boolean
+
+DataCost: number
+
+RobloxLocked: boolean (restricted)
+
+UniqueId: UniqueId
+
+Important inherited events:
+
+AncestryChanged
+
+AttributeChanged
+
+Changed
+
+ChildAdded
+
+ChildRemoved
+
+DescendantAdded
+
+DescendantRemoving
+
+Destroying
+
+5. Players API
+Class: Players
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+Players:GetPlayers()
+
+Gets connected players
+
+None
+
+{Player}
+
+Players:GetPlayerByUserId()
+
+Finds player by user ID
+
+userId: number
+
+Player?
+
+Players:GetPlayerFromCharacter()
+
+Gets player associated with a character
+
+character: Model
+
+Player?
+
+Players:GetNameFromUserIdAsync()
+
+Gets username from user ID
+
+userId: number
+
+string
+
+Players:GetUserIdFromNameAsync()
+
+Gets user ID from username
+
+username: string
+
+number
+
+Players:GetUserThumbnailAsync()
+
+Gets player thumbnail information
+
+userId, thumbnailType, thumbnailSize
+
+string, boolean
+
+Players:BanAsync()
+
+Applies a user ban
+
+banConfig: BanConfigType
+
+()
+
+Players:UnbanAsync()
+
+Removes a user ban
+
+unbanConfig: UnbanConfigType
+
+()
+
+Players:CreateHumanoidModelFromUserId()
+
+Creates a character model from a user ID
+
+userId: number
+
+Model
+
+Players:CreateHumanoidModelFromDescription()
+
+Creates a character from a humanoid description
+
+description, rigType, ...
+
+Model
+
+Events:
+
+PlayerAdded(player)
+
+PlayerRemoving(player)
+
+CharacterAutoLoadsChanged()
+
+UserSubscriptionStatusChanged(player, subscriptionId)
+
+6. Player API
+Class: Player
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+Player:Kick()
+
+Removes a player from the server
+
+message?: string
+
+()
+
+Player:GetJoinData()
+
+Gets join information
+
+None
+
+JoinData
+
+Player:GetMouse()
+
+Gets the player's mouse
+
+None
+
+Mouse
+
+Player:GetNetworkPing()
+
+Gets network ping
+
+None
+
+number
+
+Player:GetFriendsOnline()
+
+Gets online friends
+
+maxFriends?: number
+
+table
+
+Player:GetRankInGroup()
+
+Gets group rank
+
+groupId: number
+
+number
+
+Player:GetRoleInGroup()
+
+Gets group role
+
+groupId: number
+
+string
+
+Player:IsInGroup()
+
+Checks group membership
+
+groupId: number
+
+boolean
+
+Player:LoadCharacterAsync()
+
+Loads the character
+
+None
+
+()
+
+Player:RequestStreamAroundAsync()
+
+Requests streaming around a position
+
+position: Vector3, timeout?: number
+
+()
+
+Player:SetAccountAge()
+
+Sets account age where permitted
+
+age: number
+
+()
+
+Important properties:
+
+UserId
+
+Name
+
+DisplayName
+
+AccountAge
+
+Character
+
+CharacterAdded
+
+CharacterRemoving
+
+Backpack
+
+Team
+
+TeamColor
+
+MembershipType
+
+LocaleId
+
+RespawnLocation
+
+CameraMode
+
+DevEnableMouseLock
+
+FollowUserId
+
+FriendStatus
+
+Some properties are read-only, server-only, deprecated, or restricted.
+
+7. Workspace API
+Class: Workspace
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+Workspace:Raycast()
+
+Casts a ray into the world
+
+origin: Vector3, direction: Vector3, params?: RaycastParams
+
+RaycastResult?
+
+Workspace:Blockcast()
+
+Casts a block through the world
+
+cframe, size, direction, params?
+
+RaycastResult?
+
+Workspace:Spherecast()
+
+Casts a sphere through the world
+
+position, radius, direction, params?
+
+RaycastResult?
+
+Workspace:GetPartBoundsInBox()
+
+Finds parts overlapping a box
+
+cframe, size, overlapParams?
+
+{BasePart}
+
+Workspace:GetPartBoundsInRadius()
+
+Finds parts inside a radius
+
+position, radius, overlapParams?
+
+{BasePart}
+
+Workspace:GetPartsInPart()
+
+Gets parts overlapping a part
+
+part, overlapParams?
+
+{BasePart}
+
+Workspace:BulkMoveTo()
+
+Moves multiple parts
+
+parts, cframes, eventMode
+
+()
+
+Important properties:
+
+CurrentCamera
+
+Gravity
+
+FallenPartsDestroyHeight
+
+StreamingEnabled
+
+StreamingMinRadius
+
+StreamingTargetRadius
+
+DistributedGameTime
+
+Terrain
+
+CurrentReplicatedFocus
+
+Events include:
+
+DescendantAdded
+
+DescendantRemoving
+
+PersistentLoaded
+
+StreamingEnabledChanged
+
+8. RunService API
+Class: RunService
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+RunService:IsClient()
+
+Checks client execution
+
+None
+
+boolean
+
+RunService:IsServer()
+
+Checks server execution
+
+None
+
+boolean
+
+RunService:IsStudio()
+
+Checks Studio execution
+
+None
+
+boolean
+
+RunService:IsRunning()
+
+Checks whether simulation is running
+
+None
+
+boolean
+
+RunService:IsEdit()
+
+Checks Studio edit mode
+
+None
+
+boolean
+
+RunService:IsRunMode()
+
+Checks Studio Run mode
+
+None
+
+boolean
+
+RunService:IsServerRunning()
+
+Checks server running state
+
+None
+
+boolean
+
+RunService:BindToRenderStep()
+
+Binds a function to render priority
+
+name, priority, function
+
+()
+
+RunService:UnbindFromRenderStep()
+
+Removes render binding
+
+name: string
+
+()
+
+Events:
+
+Heartbeat(deltaTime)
+
+RenderStepped(deltaTime) — legacy
+
+PreRender(deltaTime)
+
+PreAnimation(deltaTime)
+
+PreSimulation(deltaTime)
+
+PostSimulation(deltaTime)
+
+Stepped(time, deltaTime) — legacy
+
+9. Remote networking API
+Classes: RemoteEvent, RemoteFunction, UnreliableRemoteEvent
+
+API
+
+Description
+
+Parameters
+
+Return type
+
+RemoteEvent:FireServer()
+
+Sends message from client to server
+
+...: any
+
+()
+
+RemoteEvent:FireClient()
+
+Sends message to one client
+
+player, ...
+
+()
+
+RemoteEvent:FireAllClients()
+
+Sends message to every client
+
+...
+
+()
+
+RemoteFunction:InvokeServer()
+
+Requests a server response
+
+...
+
+any
+
+RemoteFunction:InvokeClient()
+
+Requests a client response
+
+player, ...
+
+any
+
+Events:
+
+RemoteEvent.OnServerEvent(player, ...)
+
+RemoteEvent.OnClientEvent(...)
+
+RemoteFunction.OnServerInvoke(player, ...)
+
+RemoteFunction.OnClientInvoke(...)
+
+Security: The server must validate all client-supplied arguments, permissions, prices, inventory changes and gameplay actions. A remote call is not proof that a request is legitimate.
+
+Part 2 — Additional Engine classes
+The following are class names whose individual members need to be expanded in the full reference.
+
+10. Character and humanoid
+Class
+
+Description
+
+Important APIs
+
+Humanoid
+
+Character movement and health
+
+Move, MoveTo, TakeDamage, ChangeState, GetState
+
+Animator
+
+Animation playback
+
+LoadAnimation, GetPlayingAnimationTracks, GetAnimationTrack
+
+Animation
+
+Animation asset configuration
+
+AnimationId
+
+AnimationTrack
+
+Controls an animation
+
+Play, Stop, AdjustSpeed, AdjustWeight, GetMarkerReachedSignal
+
+HumanoidDescription
+
+Character appearance configuration
+
+GetAccessories, SetAccessories, GetAppliedDescription
+
+Accessory
+
+Wearable character item
+
+Handle, AttachmentPoint
+
+Motor6D
+
+Character joint
+
+Transform, C0, C1
+
+Tool
+
+Equippable object
+
+Activate, Deactivate
+
+Backpack
+
+Player tool inventory
+
+FindFirstChild, GetChildren
+
+11. Parts and physics
+Class
+
+Description
+
+Important APIs
+
+BasePart
+
+Base physical object
+
+ApplyImpulse, ApplyAngularImpulse, GetMass, GetVelocityAtPosition
+
+Part
+
+Standard physical block
+
+Shape, Size, Position
+
+MeshPart
+
+Imported 3D mesh
+
+MeshId, TextureID
+
+UnionOperation
+
+Combined geometry
+
+UsePartColor
+
+Attachment
+
+Physical attachment point
+
+WorldPosition, WorldCFrame
+
+WeldConstraint
+
+Connects two parts
+
+Part0, Part1
+
+HingeConstraint
+
+Rotational constraint
+
+AngularVelocity, LimitsEnabled
+
+BallSocketConstraint
+
+Ball-and-socket joint
+
+UpperAngle, TwistLimitsEnabled
+
+AlignPosition
+
+Position alignment
+
+Position, MaxForce
+
+AlignOrientation
+
+Orientation alignment
+
+CFrame, MaxTorque
+
+VectorForce
+
+Applies directional force
+
+Force, RelativeTo
+
+LinearVelocity
+
+Controls linear velocity
+
+VectorVelocity, MaxForce
+
+AngularVelocity
+
+Controls rotational velocity
+
+AngularVelocity, MaxTorque
+
+BodyVelocity
+
+Legacy velocity controller
+
+Velocity, MaxForce
+
+BodyPosition
+
+Legacy position controller
+
+Position, P, D
+
+BodyGyro
+
+Legacy orientation controller
+
+CFrame, MaxTorque
+
+BodyForce
+
+Legacy force controller
+
+Force
+
+Explosion
+
+Explosion simulation
+
+Position, BlastRadius, BlastPressure
+
+12. GUI classes
+Class
+
+Description
+
+Important APIs
+
+ScreenGui
+
+Screen-based interface
+
+Enabled, DisplayOrder
+
+SurfaceGui
+
+Interface attached to a surface
+
+Face, Adornee
+
+BillboardGui
+
+World-space interface
+
+StudsOffset, Size
+
+Frame
+
+GUI container
+
+BackgroundColor3, Size, Position
+
+ScrollingFrame
+
+Scrollable container
+
+CanvasPosition, CanvasSize
+
+TextLabel
+
+Displays text
+
+Text, TextColor3, TextSize
+
+TextButton
+
+Clickable text
+
+Text, Activated
+
+TextBox
+
+Text input
+
+Text, PlaceholderText, ClearTextOnFocus
+
+ImageLabel
+
+Displays an image
+
+Image, ImageColor3
+
+ImageButton
+
+Clickable image
+
+Image, Activated
+
+UIListLayout
+
+Automatic list arrangement
+
+Padding, FillDirection
+
+UIGridLayout
+
+Grid arrangement
+
+CellSize, CellPadding
+
+UIPadding
+
+GUI padding
+
+PaddingTop, PaddingLeft
+
+UICorner
+
+Rounded corners
+
+CornerRadius
+
+UIStroke
+
+GUI outline
+
+Thickness, Color
+
+UIGradient
+
+Color gradient
+
+Color, Rotation
+
+UIScale
+
+GUI scaling
+
+Scale
+
+UIAspectRatioConstraint
+
+Aspect ratio control
+
+AspectRatio
+
+UISizeConstraint
+
+GUI size limits
+
+MinSize, MaxSize
+
+13. Data storage classes
+Class
+
+Description
+
+Important APIs
+
+DataStoreService
+
+Persistent storage service
+
+GetDataStore, GetOrderedDataStore
+
+GlobalDataStore
+
+Standard data store
+
+GetAsync, SetAsync, UpdateAsync, RemoveAsync
+
+OrderedDataStore
+
+Sorted persistent storage
+
+GetSortedAsync
+
+DataStoreOptions
+
+Data store configuration
+
+AllScopes
+
+DataStoreKeyInfo
+
+Metadata about stored keys
+
+GetMetadata, GetUserIds
+
+MemoryStoreService
+
+Temporary distributed storage
+
+GetHashMap, GetQueue, GetSortedMap
+
+MemoryStoreHashMap
+
+Key-value memory storage
+
+GetAsync, SetAsync, UpdateAsync, RemoveAsync
+
+MemoryStoreQueue
+
+Temporary queue
+
+AddAsync, ReadAsync, RemoveAsync
+
+MemoryStoreSortedMap
+
+Sorted temporary storage
+
+GetAsync, SetAsync, GetRangeAsync, RemoveAsync
+
+14. Other important classes
+Class
+
+Description
+
+TweenService
+
+Tween animation management
+
+PathfindingService
+
+Path calculation
+
+CollectionService
+
+Instance tagging
+
+HttpService
+
+HTTP requests and JSON
+
+MarketplaceService
+
+Purchases and monetization
+
+BadgeService
+
+Badge management
+
+TeleportService
+
+Server and place teleportation
+
+MessagingService
+
+Cross-server messaging
+
+PolicyService
+
+Policy information
+
+LocalizationService
+
+Localization
+
+LocalizationTable
+
+Translation storage
+
+ProximityPrompt
+
+Proximity interaction
+
+ClickDetector
+
+Mouse interaction
+
+DragDetector
+
+Drag interaction
+
+Sound
+
+Sound playback
+
+AudioPlayer
+
+Modern audio playback
+
+AudioEmitter
+
+Audio emission
+
+AudioListener
+
+Audio listening
+
+ParticleEmitter
+
+Particle effects
+
+Trail
+
+Trail effects
+
+Beam
+
+Beam effects
+
+Fire
+
+Fire effect
+
+Smoke
+
+Smoke effect
+
+Sparkles
+
+Sparkle effect
+
+Highlight
+
+Object highlighting
+
+SelectionBox
+
+Selection visualization
+
+Highlight
+
+Highlight rendering
+
+Part 3 — Roblox Open Cloud APIs
+Official reference: Roblox Open Cloud API documentation .
+
+Unlike Engine APIs, these are HTTP endpoints. Their parameters are passed through URL paths, query parameters, headers and JSON request bodies.
+
+API family
+
+Main operations
+
+Parameters
+
+Return
+
+Users
+
+Get user information
+
+User ID
+
+User JSON
+
+Groups
+
+Get group information
+
+Group ID
+
+Group JSON
+
+Assets
+
+Get, upload and manage assets
+
+Asset ID, metadata, file
+
+Asset JSON
+
+Universes
+
+Manage experiences
+
+Universe ID
+
+Universe JSON
+
+Places
+
+Manage experience places
+
+Universe ID, place ID
+
+Place JSON
+
+Data Stores
+
+Read and write persistent data
+
+Universe ID, datastore, key
+
+JSON/value
+
+Memory Stores
+
+Manage temporary data
+
+Universe ID, map or queue
+
+JSON/value
+
+Messaging
+
+Publish messages
+
+Universe ID, topic, message
+
+Response JSON
+
+User Restrictions
+
+Manage restrictions
+
+Universe ID, user ID, restriction
+
+JSON
+
+Inventory
+
+List inventory items
+
+User ID, pagination
+
+JSON
+
+Game Passes
+
+Manage game passes
+
+Pass ID
+
+JSON
+
+Badges
+
+Manage badges
+
+Universe ID, badge ID
+
+JSON
+
+Notifications
+
+Send notifications
+
+User ID, payload
+
+JSON
+
+Economy
+
+Manage supported economy resources
+
+Resource IDs, payload
+
+JSON
+
+Analytics
+
+Retrieve supported analytics
+
+Universe ID, time range
+
+JSON
+
+Webhooks
+
+Receive platform events
+
+Event configuration
+
+Event payload
+
+HTTP request structure
+Example: reading a data store entry.
+
+
+http
+GET https://apis.roblox.com/cloud/v2/universes/{universe_id}/data-stores/{datastore_id}/entries/{entry_key}
+Parameters:
+
+universe_id: Experience universe identifier.
+
+datastore_id: Data store identifier.
+
+entry_key: Entry key.
+
+Authentication: Appropriate Open Cloud API key or OAuth token.
+
+Return: JSON response containing the stored entry and associated metadata.
+
+The exact endpoint schemas, required scopes, response objects and error codes are documented in the official reference.
+
+Roblox publishes an OpenAPI specification containing the Cloud API definitions. 
+
+Documentation - Roblox Creator Hub
++2
+
+Part 4 — Roblox website HTTP APIs
+These are separate from Open Cloud. They include documented and legacy services.
+
+Domain
+
+Purpose
+
+Typical parameters
+
+Return
+
+users.roblox.com
+
+User information
+
+User ID
+
+JSON
+
+games.roblox.com
+
+Game information
+
+Universe ID
+
+JSON
+
+groups.roblox.com
+
+Groups
+
+Group ID
+
+JSON
+
+friends.roblox.com
+
+Friends
+
+User ID
+
+JSON
+
+presence.roblox.com
+
+Online presence
+
+User IDs
+
+JSON
+
+avatar.roblox.com
+
+Avatar information
+
+User ID
+
+JSON
+
+thumbnails.roblox.com
+
+Thumbnail generation
+
+IDs, size, type
+
+JSON
+
+catalog.roblox.com
+
+Catalog searches
+
+Search parameters
+
+JSON
+
+inventory.roblox.com
+
+Inventory information
+
+User ID
+
+JSON
+
+badges.roblox.com
+
+Badge information
+
+Badge ID
+
+JSON
+
+economy.roblox.com
+
+Economy information
+
+Asset ID
+
+JSON
+
+chat.roblox.com
+
+Chat operations
+
+Conversation IDs
+
+JSON
+
+textfilter.roblox.com
+
+Text filtering
+
+Text, user context
+
+JSON
+
+develop.roblox.com
+
+Development resources
+
+Resource IDs
+
+JSON
+
+publish.roblox.com
+
+Publishing operations
+
+Asset information
+
+JSON
